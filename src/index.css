@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ivory: #F8F6F1;
+  --color-sand: #EFECE5;
+  --color-stone: #E5E0D5;
+  --color-espresso: #1E1A16;
+  --color-umber: #2D2620;
+  --color-taupe: #6D6359;
+  --color-bronze: #9E7E52;
+  --color-bronze-dark: #826640;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px));
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Prevent iOS Safari zoom on input focus and remove inner shadow */
+  input,
+  textarea,
+  select {
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 0;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom touch-friendly architectural range slider for iOS Safari & Chrome */
+input[type="range"].hwd-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #D2C9BA;
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type="range"].hwd-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #9E7E52;
+  border: 2px solid #F8F6F1;
+  box-shadow: 0 1px 4px rgba(30, 26, 22, 0.28);
+  cursor: pointer;
+}
+
+input[type="range"].hwd-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #9E7E52;
+  border: 2px solid #F8F6F1;
+  box-shadow: 0 1px 4px rgba(30, 26, 22, 0.28);
+  cursor: pointer;
+}
+
+/* Respect iOS Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom subtle architectural scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F6F1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D2C9BA;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9E7E52;
+}

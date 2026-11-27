@@ -1,0 +1,8 @@
+{
+  "name": "Huge World of Design",
+  "description": "Студія архітектурного дизайну інтер’єрів повного циклу: від обмірів та 3D-візуалізації до комплектації й авторського нагляду.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
